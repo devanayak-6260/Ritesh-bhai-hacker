@@ -1,51 +1,87 @@
 <!doctype html>
 <html lang="hi-Latn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DEVA XMD pairing</title>
+<title>DEVA XMD | Pair Device</title>
 <style>
-:root{--bg:#e9f2ee;--card:#fff;--ink:#10251f;--line:#b9cfc6;--go:#0b6b52;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0c1a16;--card:#132721;--ink:#e6f3ee;--line:#31544a;--go:#14815f;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:24px}
-main{max-width:380px;margin:0 auto;background:var(--card);padding:24px;border:1px solid var(--line);border-radius:14px}
-h1{margin:0 0 16px;font-size:24px}
-label{display:block;margin-bottom:12px}
-input,button{box-sizing:border-box;width:100%;font:inherit;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button{background:var(--go);color:#fff;border:0;cursor:pointer}
-button:disabled{opacity:.6}
-#code{font-size:34px;letter-spacing:.15em;text-align:center;margin:16px 0;user-select:all}
+:root{--bg:#eef1f8;--card:#fff;--ink:#141a33;--mute:#5a6285;--line:#d5daea;--go:#3b47c4;--soft:#e9ebfb;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1124;--card:#171b35;--ink:#eceefb;--mute:#9aa1c6;--line:#2d335a;--go:#5560e0;--soft:#222750;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:20px}
+main{max-width:420px;margin:0 auto}
+header{display:flex;gap:12px;align-items:center;margin:8px 0 20px}
+.logo{width:48px;height:48px;border-radius:12px;background:var(--go);color:#fff;display:grid;place-items:center;font-weight:800}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 10px}
+p{margin:0;color:var(--mute)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+input,button{width:100%;font:inherit;border-radius:10px;padding:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-top:6px}
+button{background:var(--go);border-color:var(--go);color:#fff;font-weight:600;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#code{font-size:34px;font-weight:800;letter-spacing:.12em;text-align:center;background:var(--soft);border-radius:12px;padding:16px 4px;margin:12px 0;user-select:all}
+#msg{margin-top:12px;text-align:center;color:var(--ink)}#msg:empty{display:none}
+#time{text-align:center;font-size:14px}
+ol{margin:0;padding-left:20px}li{margin-bottom:6px}
+[hidden]{display:none}
 </style></head><body><main>
-<h1>DEVA XMD pairing</h1>
+<header><div class="logo">DX</div><div><h1>DEVA XMD</h1><p>WhatsApp bot pairing</p></div></header>
+<section>
 <form id="f">
-<label>WhatsApp number (country code ke saath)<input id="n" inputmode="numeric" placeholder="91XXXXXXXXXX" required></label>
-<label>Site password<input id="p" type="password" required></label>
-<button id="b">Code lein</button>
+<label>WhatsApp number<input id="n" inputmode="numeric" autocomplete="tel" placeholder="Country code ke saath, 91XXXXXXXXXX" required></label>
+<label>Site password<input id="p" type="password" autocomplete="current-password" required></label>
+<button id="b">Pairing code lein</button>
 </form>
-<div id="code"></div>
+<div id="box" hidden><div id="code"></div><button type="button" id="copy">Code copy karein</button><p id="time"></p></div>
 <p id="msg" role="status"></p>
+</section>
+<section><h2>Link kaise karein</h2><ol>
+<li>Number aur password daal kar code lein.</li>
+<li>WhatsApp mein Linked devices kholein.</li>
+<li>Link a device, phir “Link with phone number” chunein.</li>
+<li>Code daalein.</li>
+<li>Session ID aapke apne WhatsApp chat mein aayega. Use .env mein SESSION_ID ke aage daalein.</li>
+</ol></section>
+<p>⚠️ Session ID password jaisa hai. Ise kisi ko na bhejein.</p>
 </main>
 <script>
 const $ = id => document.getElementById(id);
 const text = {
-  waiting: "WhatsApp → Linked devices → Link with phone number mein ye code daalein.",
-  sent: "Ho gaya. SESSION_ID aapke apne WhatsApp chat mein bhej diya gaya hai.",
-  failed: "Link nahi hua. Dobara try karein.",
-  expired: "Time khatam. Naya code lein."
+  waiting: "Code WhatsApp mein daalein. Link hone ka intezaar hai.",
+  sent: "Link ho gaya. Session ID aapke WhatsApp chat mein bhej diya gaya hai.",
+  failed: "Link nahi hua. Naya code lein.",
+  expired: "Time khatam ho gaya. Naya code lein."
+};
+let poll, clock, raw = "";
+function stop(message) {
+  clearInterval(poll); clearInterval(clock);
+  $("box").hidden = true; $("b").disabled = false; $("msg").textContent = message;
+}
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(raw); $("copy").textContent = "Copy ho gaya"; }
+  catch { $("copy").textContent = "Code ko daba kar copy karein"; }
 };
 $("f").onsubmit = async e => {
   e.preventDefault();
-  $("b").disabled = true; $("code").textContent = ""; $("msg").textContent = "Code ban raha hai...";
+  stop("Code ban raha hai..."); $("b").disabled = true;
   try {
     const r = await fetch("/pair", { method: "POST", body: JSON.stringify({ number: $("n").value, password: $("p").value }) });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error);
-    $("code").textContent = d.code; $("msg").textContent = text.waiting;
-    const poll = setInterval(async () => {
+    raw = d.code;
+    $("code").textContent = raw.length === 8 ? raw.slice(0, 4) + "-" + raw.slice(4) : raw;
+    $("copy").textContent = "Code copy karein";
+    $("box").hidden = false; $("msg").textContent = text.waiting;
+    const end = Date.now() + 170000;
+    clock = setInterval(() => {
+      const s = Math.max(0, Math.round((end - Date.now()) / 1000));
+      $("time").textContent = "Bacha hua time: " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }, 500);
+    poll = setInterval(async () => {
       try {
         const s = (await (await fetch("/status?token=" + d.token)).json()).status;
-        if (!text[s] || s === "waiting") return;
-        clearInterval(poll); $("msg").textContent = text[s]; $("code").textContent = ""; $("b").disabled = false;
+        if (text[s] && s !== "waiting") stop(text[s]);
       } catch {}
     }, 3000);
-  } catch (err) { $("msg").textContent = err.message; $("b").disabled = false; }
+  } catch (err) { stop(err.message); }
 };
 </script></body></html>

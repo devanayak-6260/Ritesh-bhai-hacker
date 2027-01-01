@@ -10,6 +10,25 @@ const {
   DisconnectReason, fetchLatestBaileysVersion
 } = require("@whiskeysockets/baileys");
 
+// Token ho to session encrypt karke secret gist mein rakhta hai aur chhota ID deta hai
+async function makeId(creds) {
+  const packed = zlib.gzipSync(creds);
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) return "DEVA~" + packed.toString("base64");
+  const key = crypto.randomBytes(16);
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv("aes-128-gcm", key, iv);
+  const data = Buffer.concat([iv, c.update(packed), c.final(), c.getAuthTag()]);
+  const r = await fetch("https://api.github.com/gists", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "deva-pair" },
+    body: JSON.stringify({ public: false, files: { session: { content: data.toString("base64") } } }),
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!r.ok) throw new Error("GitHub gist error " + r.status);
+  return `DEVA~${(await r.json()).id}.${key.toString("base64url")}`;
+}
+
 const PASSWORD = process.env.SITE_PASSWORD || "";
 if (PASSWORD.length < 8) {
   console.error("SITE_PASSWORD set karein (kam se kam 8 characters).");
@@ -57,7 +76,7 @@ async function pair(number) {
           await saving;
           await saveCreds();
           const creds = fs.readFileSync(path.join(dir, "creds.json"));
-          const id = "DEVA~" + zlib.gzipSync(creds).toString("base64");
+          const id = await makeId(creds);
           const me = sock.user.id.split(":")[0].split("@")[0] + "@s.whatsapp.net";
           await sock.sendMessage(me, { text: id });
           await sock.sendMessage(me, { text: "Upar wala SESSION_ID kisi ko na bhejein. Ise bot ki .env file mein daalein." });
