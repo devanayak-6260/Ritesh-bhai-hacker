@@ -2,49 +2,155 @@
 <html lang="hi-Latn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DEVA XMD | Pair Device</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&display=swap">
 <style>
-:root{--bg:#eef1f8;--card:#fff;--ink:#141a33;--mute:#5a6285;--line:#d5daea;--go:#3b47c4;--soft:#e9ebfb;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1124;--card:#171b35;--ink:#eceefb;--mute:#9aa1c6;--line:#2d335a;--go:#5560e0;--soft:#222750;color-scheme:dark}}
+:root{--g:#ff1f3d;--c:#ff8a8a;--t:#ffe5e5;--m:#c59595;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:20px}
-main{max-width:420px;margin:0 auto}
-header{display:flex;gap:12px;align-items:center;margin:8px 0 20px}
-.logo{width:48px;height:48px;border-radius:12px;background:var(--go);color:#fff;display:grid;place-items:center;font-weight:800}
-h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 10px}
-p{margin:0;color:var(--mute)}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
-input,button{width:100%;font:inherit;border-radius:10px;padding:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-top:6px}
-button{background:var(--go);border-color:var(--go);color:#fff;font-weight:600;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
-:focus-visible{outline:3px solid var(--go);outline-offset:2px}
-#code{font-size:34px;font-weight:800;letter-spacing:.12em;text-align:center;background:var(--soft);border-radius:12px;padding:16px 4px;margin:12px 0;user-select:all}
-#msg{margin-top:12px;text-align:center;color:var(--ink)}#msg:empty{display:none}
-#time{text-align:center;font-size:14px}
-ol{margin:0;padding-left:20px}li{margin-bottom:6px}
+body{margin:0;background:#060102;color:var(--t);font:15px/1.65 ui-monospace,"Courier New",monospace}
+#rain{position:fixed;inset:0;width:100%;height:100%;opacity:.28;z-index:-1}
+header,main{max-width:480px;margin:0 auto;padding:16px}
+header{text-align:center;padding-top:34px}
+h1{margin:0;font-size:44px;line-height:1.1;color:var(--g);text-shadow:0 0 18px var(--g),3px 0 #ffb00066,-3px 0 #ff8a8a66}
+h1 span{display:block;font-size:18px;letter-spacing:.18em;color:var(--c);text-shadow:0 0 10px var(--c);margin-top:10px}
+header p{margin:14px 0 0;color:var(--m)}
+section{background:#120406ee;border:1px solid #ff1f3d66;border-radius:8px;box-shadow:0 0 22px #ff1f3d26;margin-bottom:18px;padding:0 18px 20px}
+h2{font-size:14px;margin:0 -18px 18px;padding:10px 18px;background:#ff1f3d18;border-bottom:1px solid #ff1f3d44;color:var(--g)}
+h2::before{content:"● ● ●  ";color:var(--m);font-size:10px}
+label{display:block;color:var(--g);margin-bottom:16px}
+input,button{width:100%;font:inherit;padding:14px;margin-top:6px;border-radius:6px;border:1px solid #ff1f3d66;background:#010402;color:var(--t)}
+button{background:var(--g);color:#1a0003;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 0 18px #ff1f3d77}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+#code{font-size:36px;font-weight:800;text-align:center;letter-spacing:.1em;color:var(--c);text-shadow:0 0 14px var(--c);border:1px dashed var(--c);border-radius:8px;padding:18px 4px;margin:16px 0;user-select:all}
+#msg{margin:14px 0 0;text-align:center;color:var(--g)}#msg:empty{display:none}
+#time{text-align:center;color:var(--m)}
+p{color:var(--m);margin:0}b{color:var(--g)}
+ol{margin:0;padding-left:26px}li{margin-bottom:10px}li::marker{color:var(--g)}
+details{padding:10px 0;border-bottom:1px solid #ff1f3d33}summary{cursor:pointer;color:var(--t)}
+footer{text-align:center;color:var(--m);font-size:13px;padding-bottom:20px}
 [hidden]{display:none}
-</style></head><body><main>
-<header><div class="logo">DX</div><div><h1>DEVA XMD</h1><p>WhatsApp bot pairing</p></div></header>
+h1{white-space:nowrap;font:900 clamp(28px,9.8vw,50px)/1.1 system-ui,sans-serif;text-shadow:none;background:linear-gradient(90deg,#ff1f3d,#ff8a8a,#c4002b,#ffb000);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span{-webkit-text-fill-color:#ff8a8a;font:700 14px/1.5 ui-monospace,monospace;letter-spacing:.16em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chips b{font-size:12px;border:1px solid currentColor;border-radius:99px;padding:4px 12px;background:#060102}
+section:nth-of-type(1){border-color:#ff8a8a88}section:nth-of-type(2){border-color:#c4002b88}section:nth-of-type(2) h2{color:#ff8a8a}
+section:nth-of-type(3){border-color:#ffb00088}section:nth-of-type(3) h2{color:#ffb000}section:nth-of-type(4){border-color:#ffb00088}section:nth-of-type(4) h2{color:#ffb000}
+button{background:linear-gradient(90deg,#ff1f3d,#ff8a8a)}
+.alt{background:#010402;color:#ff8a8a;box-shadow:none;font-size:14px;padding:10px}
+.pw{display:block;position:relative}
+.pw input{padding-right:52px}
+#eye{position:absolute;right:4px;top:calc(50% + 3px);transform:translateY(-50%);width:44px;height:40px;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--m);display:grid;place-items:center}
+#eye.on{color:var(--c)}
+#box{margin-top:18px;padding:14px;border:1px solid #ff8a8a55;border-radius:10px;background:#ff8a8a0d}
+#code{margin:0 0 10px;font-size:clamp(28px,9vw,36px);background:#010402}
+#time{margin-top:10px}
+ol{list-style:none;padding:0;counter-reset:s}
+li{counter-increment:s;position:relative;margin:0;padding:0 0 16px 44px;color:var(--t)}
+li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border:1px solid #ff8a8a;border-radius:8px;color:#ff8a8a;font-weight:800;background:#c4002b18}
+li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:4px;border-left:1px dashed #c4002b66}
+li:last-child{padding-bottom:0}
+section:nth-of-type(3) p{border-left:3px solid #ffb000;background:#ffb00012;border-radius:6px;padding:12px;color:#ffe3a8}
+details{border:1px solid #ffb00055;border-radius:8px;background:#010402;padding:0;margin-bottom:10px}
+summary{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:#ffb000;font-weight:800;font-size:18px}
+details[open] summary::after{content:"−"}
+details p{padding:0 12px 12px}
+footer{max-width:448px;margin:0 auto;padding:16px 0 28px;border-top:1px solid #ff1f3d44}
+header p.tag{margin-top:16px;padding:12px 14px;border:1px solid #ff8a8a66;border-radius:10px;background:#120406ee;color:var(--t);box-shadow:0 0 16px #ff8a8a33}
+.tag b{display:block;color:var(--g);text-shadow:0 0 10px #ff1f3d88}
+header p.tag{margin-top:18px;padding:18px 14px;border:2px solid transparent;border-radius:14px;background:linear-gradient(#120406,#120406) padding-box,linear-gradient(90deg,#ff1f3d,#ff8a8a,#c4002b,#ffb000) border-box;box-shadow:0 0 24px #ff8a8a44;color:var(--m);font-size:13px}
+header p.tag b{margin-bottom:6px;font:800 clamp(16px,4.8vw,20px)/1.35 system-ui,sans-serif;color:#fff;text-shadow:0 0 12px #ff8a8a}
+header h1{font:900 clamp(22px,8vw,42px)/1.25 Orbitron,system-ui,sans-serif;letter-spacing:.03em}
+header h1 span{font:600 clamp(11px,3.4vw,14px)/1.5 Orbitron,system-ui,sans-serif;letter-spacing:.14em;margin-top:8px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 20px;padding:14px;border-radius:99px;background:linear-gradient(90deg,#ff4d4d,#ff1f3d);color:#1a0003;font:800 16px/1.4 system-ui,sans-serif;text-decoration:none;box-shadow:0 0 20px #ff4d4d88}
+#rain{opacity:.45}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(transparent 0 3px,#0004 3px 4px)}
+body::after{content:"";position:fixed;left:0;right:0;top:0;height:120px;pointer-events:none;z-index:5;background:linear-gradient(transparent,#ff1f3d22,transparent);animation:scan 5s linear infinite}
+@keyframes scan{from{transform:translateY(-120px)}to{transform:translateY(100vh)}}
+header h1{animation:glitch 3.5s steps(2) infinite}
+@keyframes glitch{0%,90%,100%{transform:none;filter:none}92%{transform:translateX(-3px) skewX(6deg);filter:drop-shadow(4px 0 #ffb000)}96%{transform:translateX(3px);filter:drop-shadow(-4px 0 #ff8a8a)}}
+@media (prefers-reduced-motion:reduce){body::after{display:none}header h1{animation:none}}
+#rain{opacity:.7}
+body::before{background:repeating-linear-gradient(transparent 0 3px,#0002 3px 4px);z-index:-1}
+body::after{z-index:-1;height:180px;background:linear-gradient(transparent,#ff1f3d44,transparent)}
+header,section,footer{position:relative}
+header,footer{background:#060102e8;border-radius:14px}
+header{margin-top:10px;padding-top:22px}
+footer{padding:16px;color:var(--t)}
+section{background:#0d0305f5;animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 34px #ff1f3d66,0 0 60px #ffb00033}}
+input{font-size:16px;color:#fff}
+@media (prefers-reduced-motion:reduce){section{animation:none}}
+#boot{position:fixed;inset:0;z-index:20;margin:0;padding:25vh 24px;background:#050001;color:#ff1f3d;font:15px/2 ui-monospace,monospace;text-shadow:0 0 8px #ff1f3d;white-space:pre-wrap}
+.tape{overflow:hidden;white-space:nowrap;background:repeating-linear-gradient(45deg,#ffb000 0 12px,#140d00 12px 24px);padding:4px 0}
+.tape span{display:inline-block;background:#050001;color:#ffb000;font-weight:800;font-size:12px;padding:2px 0;animation:tape 14s linear infinite}
+@keyframes tape{to{transform:translateX(-50%)}}
+section:nth-of-type(1)::before,section:nth-of-type(1)::after{content:"";position:absolute;width:26px;height:26px;pointer-events:none;border:3px solid #ffb000;animation:lock 1.4s ease-in-out infinite}
+section:nth-of-type(1)::before{left:-7px;top:-7px;border-width:3px 0 0 3px}
+section:nth-of-type(1)::after{right:-7px;bottom:-7px;border-width:0 3px 3px 0}
+@keyframes lock{50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){#boot{display:none}.tape span,section::before,section::after{animation:none!important}}
+.skull{font-size:58px;line-height:1.1;color:#ff1f3d;text-shadow:0 0 22px #ff1f3d;animation:skull 2s ease-in-out infinite}
+@keyframes skull{50%{transform:scale(1.15);text-shadow:0 0 44px #ff1f3d}}
+@media (prefers-reduced-motion:reduce){.skull{animation:none}}
+#fx{position:fixed;inset:0;z-index:6;pointer-events:none;box-shadow:inset 0 0 90px 24px #ff002b88;animation:heart 2.4s ease-in-out infinite}
+@keyframes heart{50%{box-shadow:inset 0 0 150px 48px #ff002bbb}}
+.skull{width:104px;height:104px;margin:0 auto 14px;display:grid;place-items:center;position:relative}
+.skull::before,.skull::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px dashed #ff1f3d;animation:spin 7s linear infinite}
+.skull::after{inset:10px;border:2px solid transparent;border-top-color:#ffb000;border-bottom-color:#ffb000;animation:spin 2.5s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+section:nth-of-type(1){clip-path:none;outline:1px solid #ff1f3d66;outline-offset:6px}
+#b{letter-spacing:.06em;text-transform:uppercase;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+@media (prefers-reduced-motion:reduce){#fx,.skull::before,.skull::after{animation:none}}
+body{font-size:16px}
+#rain{opacity:.32}
+body::before,body::after{display:none}
+#fx{animation:none;box-shadow:inset 0 0 50px 8px #ff002b66}
+header,section,footer{background:#0b0203}
+header h1{animation:none;filter:drop-shadow(0 0 8px #ff1f3d88)}
+header p.tag{color:#ffe5e5;font-size:15px}
+header p.tag b,label,input{text-shadow:none}
+label{color:#fff;font-weight:700}
+input{border-width:2px}
+input::placeholder{color:#c59595}
+.chips b{font-size:13px}
+footer,footer small{color:#ffe5e5}
+#boot{padding:16vh 20px;font-size:14px;cursor:pointer}
+#boot strong{display:block;text-align:center;font:900 clamp(24px,8.5vw,40px)/1.4 Orbitron,system-ui,sans-serif;border:2px solid currentColor;border-radius:8px;padding:12px 4px;box-shadow:0 0 30px #ff1f3d}
+#boot::after{content:"[ tap to skip ]";position:absolute;left:0;right:0;bottom:24px;text-align:center;opacity:.7}
+</style></head><body>
+<pre id="boot" aria-hidden="true"></pre>
+<div id="fx" aria-hidden="true"></div>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header><div class="skull" aria-hidden="true">☠</div><h1>DEVA XMD BOT<span>Secure Pairing Portal</span></h1>
+<p class="tag" lang="en"><b>Link Your WhatsApp in Seconds</b>Fast, simple and secure pairing. No QR scan needed.</p>
+<div class="chips"><b style="color:#ff1f3d" id="net">● Checking...</b><b style="color:#ff8a8a">No QR scan</b><b style="color:#ffb000">Password protected</b></div></header>
+<main>
 <section>
+<h2>root@deva-xmd: pair</h2>
 <form id="f">
-<label>WhatsApp number<input id="n" inputmode="numeric" autocomplete="tel" placeholder="Country code ke saath, 91XXXXXXXXXX" required></label>
-<label>Site password<input id="p" type="password" autocomplete="current-password" required></label>
-<button id="b">Pairing code lein</button>
+<label>WhatsApp number<input id="n" inputmode="numeric" autocomplete="tel" placeholder="91XXXXXXXXXX" required></label>
+<label>Site password<span class="pw"><input id="p" type="password" autocomplete="current-password" required><button type="button" id="eye" aria-label="Password dikhayein"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+<button id="b">⚡ GENERATE PAIRING CODE</button>
 </form>
-<div id="box" hidden><div id="code"></div><button type="button" id="copy">Code copy karein</button><p id="time"></p></div>
+<div id="box" hidden><div id="code"></div><button type="button" id="copy">Code copy karein</button><button type="button" class="alt" id="open">WhatsApp kholein</button><p id="time"></p></div>
 <p id="msg" role="status"></p>
 </section>
-<section><h2>Link kaise karein</h2><ol>
-<li>Number aur password daal kar code lein.</li>
-<li>WhatsApp mein Linked devices kholein.</li>
-<li>Link a device, phir “Link with phone number” chunein.</li>
-<li>Code daalein.</li>
-<li>Session ID aapke apne WhatsApp chat mein aayega. Use .env mein SESSION_ID ke aage daalein.</li>
-</ol></section>
-<p>⚠️ Session ID password jaisa hai. Ise kisi ko na bhejein.</p>
+<a class="wa" href="https://wa.me/916260021735" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.8A9 9 0 1 1 8 19.4Z"/></svg>WhatsApp Support</a>
+<footer><b>© 2027 DEVA XMD BOT</b><br>All rights reserved.<br>Powered by DEVA XMD Bot<br><b>Official DEVA XMD BOT Pairing Site</b></footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
+$("eye").onclick = () => {
+  const show = $("p").type === "password";
+  $("p").type = show ? "text" : "password";
+  $("eye").classList.toggle("on", show);
+  $("eye").setAttribute("aria-label", show ? "Password chhupayein" : "Password dikhayein");
+};
+$("open").onclick = () => { location.href = "whatsapp://"; };
+fetch("/status").then(r => { if (!r.ok) throw 0; $("net").textContent = "● Server online"; })
+  .catch(() => { $("net").textContent = "● Server offline"; $("net").style.color = "#ff5c5c"; });
 const text = {
   waiting: "Code WhatsApp mein daalein. Link hone ka intezaar hai.",
   sent: "Link ho gaya. Session ID aapke WhatsApp chat mein bhej diya gaya hai.",
@@ -84,4 +190,73 @@ $("f").onsubmit = async e => {
     }, 3000);
   } catch (err) { stop(err.message); }
 };
+
+const cv = $("rain"), cx = cv.getContext("2d");
+const chars = "01ABCDEF<>/{}[]#$%&*アイウエオカキクケコ";
+const pick = () => chars[Math.floor(Math.random() * chars.length)];
+const logs = ["> init DEVA_XMD...", "> encrypting channel", "> handshake OK", "> node 0x7F online", "> scanning ports", "> secure link ready"];
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let cols = [], dots = [], tick = 0;
+  const size = () => {
+    cv.width = innerWidth; cv.height = innerHeight;
+    cols = Array.from({ length: Math.ceil(cv.width / 14) }, () => ({ y: Math.random() * -40, v: .4 + Math.random() * .9 }));
+    dots = Array.from({ length: 28 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, dx: Math.random() - .5, dy: Math.random() - .5 }));
+  };
+  size(); addEventListener("resize", size);
+  setInterval(() => {
+    tick++;
+    cx.fillStyle = "rgba(6,1,2,.16)"; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.font = "14px monospace";
+    cols.forEach((c, i) => {
+      const x = i * 14, y = c.y * 14;
+      cx.fillStyle = "#ff1f3d"; cx.fillText(pick(), x, y - 14);
+      cx.fillStyle = i % 9 ? "#fff0f0" : "#ff8a8a"; cx.fillText(pick(), x, y);
+      c.y += c.v;
+      if (y > cv.height && Math.random() > .96) c.y = 0;
+    });
+    cx.strokeStyle = "rgba(53,224,255,.25)"; cx.fillStyle = "#ff8a8a";
+    dots.forEach((d, i) => {
+      d.x = (d.x + d.dx + cv.width) % cv.width; d.y = (d.y + d.dy + cv.height) % cv.height;
+      cx.fillRect(d.x - 2, d.y - 2, 4, 4);
+      dots.slice(i + 1).forEach(e => {
+        if (Math.hypot(d.x - e.x, d.y - e.y) < 100) { cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(e.x, e.y); cx.stroke(); }
+      });
+    });
+    const mx = cv.width / 2, my = cv.height / 2, R = Math.min(mx, my);
+    cx.strokeStyle = "#ffb000aa"; cx.lineWidth = 2;
+    [.95, .7, .45].forEach((k, i) => { cx.beginPath(); const t = tick * (i % 2 ? -.05 : .04); cx.arc(mx, my, R * k, t, t + 4); cx.stroke(); });
+    cx.beginPath(); cx.moveTo(mx, my); cx.lineTo(mx + Math.cos(tick * .06) * R, my + Math.sin(tick * .06) * R); cx.stroke();
+    cx.lineWidth = 1;
+    if (tick % 22 < 3) { cx.fillStyle = "#ffb00066"; cx.fillRect(0, Math.random() * cv.height, cv.width, 3); }
+    cx.fillStyle = "#ff1f3d"; cx.font = "11px monospace";
+    cx.fillText(logs[Math.floor(tick / 30) % logs.length].slice(0, tick % 30), 8, cv.height - 10);
+  }, 55);
+}
+
+const boot = [
+  "root@deva-xmd:~# ./start.sh",
+  "> INITIALIZING DEVA XMD KERNEL... OK",
+  "> BYPASSING THE DARKNESS... OK",
+  "> LOADING CYBER MODULES [##########] 100%",
+  "> ENCRYPTING CHANNEL (AES)... OK",
+  "> FIREWALL ARMED",
+  "> SYNCING DEVA NODES... OK",
+  "> WELCOME, OPERATOR"
+];
+let line = 0, ch = 0, wait = 0;
+const end = () => $("boot")?.remove();
+$("boot").onclick = end;
+$("boot").textContent = "";
+const run = setInterval(() => {
+  const el = $("boot");
+  if (!el) return clearInterval(run);
+  if (line < boot.length) {
+    el.textContent += boot[line].slice(ch, ch + 3); ch += 3;
+    if (ch >= boot[line].length) { el.textContent += "\n"; line++; ch = 0; }
+  } else if (++wait === 1) {
+    const big = document.createElement("strong");
+    big.textContent = "ACCESS GRANTED";
+    el.append("\n", big);
+  } else if (wait > 30) { clearInterval(run); end(); }
+}, 30);
 </script></body></html>
